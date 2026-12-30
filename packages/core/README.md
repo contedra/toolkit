@@ -33,7 +33,7 @@ A bare-array file (`[ {...}, {...} ]`) is **not** accepted and triggers an expli
 
 ### `resolveModel(parsed: unknown, filePath: string, modelName?: string): ModelDefinition`
 
-Synchronous variant for callers that have already parsed the JSON (e.g., Astro Content Layer's `schema()` hook). Same selection rules as `loadModel`.
+Synchronous variant for callers that have already parsed the JSON (e.g., an Astro loader's `createSchema()`). Same selection rules as `loadModel`.
 
 ### `buildSchema(properties: ModelProperty[], bodyField?: string): ZodObject`
 

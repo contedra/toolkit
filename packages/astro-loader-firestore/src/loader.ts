@@ -18,6 +18,8 @@ import {
   collectAssetUrisFromRecord,
   parseAssetUri,
 } from "@contedra/core";
+import { assertSupportedAstro } from "./astro-version.js";
+import { buildEntryType } from "./entry-type.js";
 import type { ContedraLoaderConfig } from "./types.js";
 
 type AstroLogger = LoaderContext["logger"];
@@ -27,6 +29,8 @@ export function contedraLoader(config: ContedraLoaderConfig): Loader {
     name: "contedra-firestore",
 
     async load(context) {
+      assertSupportedAstro();
+
       const model = await loadModel(config.modelFile, config.modelName);
       const bodyField = detectBodyField(model, config.bodyField);
       const collectionName = config.collection ?? model.modelName;
@@ -69,12 +73,15 @@ export function contedraLoader(config: ContedraLoaderConfig): Loader {
       }
     },
 
-    schema() {
+    async createSchema() {
       const raw = readFileSync(config.modelFile, "utf-8");
       const parsed = JSON.parse(raw);
       const model = resolveModel(parsed, config.modelFile, config.modelName);
       const bodyField = detectBodyField(model, config.bodyField);
-      return buildSchema(model.properties, bodyField);
+      return {
+        schema: buildSchema(model.properties, bodyField),
+        types: buildEntryType(model.properties, bodyField),
+      };
     },
   };
 }
