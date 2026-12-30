@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4.4.0
       - uses: pnpm/action-setup@v4.3.0
-      - uses: actions/setup-node@v4.4.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: '.node-version'
           # No dependency cache here: a poisoned cache entry could end up in the
