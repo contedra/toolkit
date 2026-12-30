@@ -10,6 +10,13 @@ Tools for building content-driven sites with contedra-managed content models on 
 | [`@contedra/astro-loader-firestore`](./packages/astro-loader-firestore) | Astro Content Layer loader for Firestore collections backed by contedra content models |
 | [`@contedra/md-importer`](./packages/md-importer) | CLI tool to import Markdown files + images into Firestore |
 
+## Compatibility
+
+| `@contedra/*` | Astro | Zod | Firebase Admin | Node.js |
+|---|---|---|---|---|
+| 0.6 | 6, 7 | 4 | 14 | 22 or later (see [CHANGELOG](./CHANGELOG.md)) |
+| 0.5 | 5 | 3 | 13 | |
+
 ## Quick Start
 
 ### Astro Loader
@@ -21,7 +28,7 @@ pnpm add @contedra/astro-loader-firestore
 Define a content collection in your Astro project:
 
 ```typescript
-// src/content/config.ts
+// src/content.config.ts
 import { defineCollection } from "astro:content";
 import { contedraLoader } from "@contedra/astro-loader-firestore";
 
@@ -185,7 +192,7 @@ A property with `"fieldType": { "element": "markdown" }` is automatically detect
 
 ## Demo
 
-A demo Astro project is included in the [`demo/`](./demo) directory. It uses the Firestore emulator with sample blog posts and tags. See [demo/README.md](./demo/README.md) for setup instructions.
+A demo Astro project is included in the [`demo/`](./demo) directory. It uses the Firestore emulator with sample blog posts and tags. Run `pnpm build`, then `pnpm --filter @contedra/astro-loader-firestore-demo test:ci` to build it against the emulator.
 
 ## Development
 

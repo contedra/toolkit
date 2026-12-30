@@ -14,8 +14,8 @@
   },
   "dependencies": {
     "@contedra/astro-loader-firestore": "workspace:*",
-    "astro": "^5.0.0",
-    "firebase-admin": "^13.0.0"
+    "astro": "^7.0.0",
+    "firebase-admin": "^14.0.0"
   },
   "devDependencies": {
     "firebase-tools": "^13.0.0",

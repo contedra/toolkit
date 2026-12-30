@@ -1,6 +1,6 @@
 # @contedra/astro-loader-firestore
 
-Astro Content Layer loader for Firestore collections backed by contedra content models. Loads content and exposes it through Astro's Content Layer API (v5+).
+Astro Content Layer loader for Firestore collections backed by contedra content models. Loads content and exposes it through Astro's Content Layer API.
 
 ## Installation
 
@@ -8,7 +8,14 @@ Astro Content Layer loader for Firestore collections backed by contedra content 
 pnpm add @contedra/astro-loader-firestore
 ```
 
-**Peer dependency:** `astro >= 5.0.0`
+**Peer dependency:** `astro ^6.0.0 || ^7.0.0`
+
+| Loader version | Astro |
+|---|---|
+| 0.6 | 6, 7 |
+| 0.5 | 5 |
+
+Upgrading from 0.5? See the [CHANGELOG](https://github.com/contedra/toolkit/blob/main/CHANGELOG.md).
 
 ## Usage
 
@@ -193,7 +200,7 @@ for (const post of posts) {
 ---
 ```
 
-> **Note:** Astro's `reference()` helper cannot be used in custom loader schemas because the Loader `schema` function does not receive a schema context that includes `reference()`. Use manual resolution with `getEntry()` instead.
+> **Note:** Astro's `reference()` helper cannot be used in custom loader schemas because the Loader `createSchema()` function does not receive a schema context that includes `reference()`. Use manual resolution with `getEntry()` instead.
 
 ## Authentication
 

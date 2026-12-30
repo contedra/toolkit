@@ -7,6 +7,14 @@ packages:
 # all dependencies including transitive ones. (pnpm >= 10.16.0)
 minimumReleaseAge: 10080
 
+# firebase-admin 14 depends on @firebase/database-compat ^2.1.4, and 2.1.8+
+# requires Node >=24.12. Stay on 2.1.7 while this repo builds with Node 22.
+# This override only applies inside this repo, not to users of the packages.
+overrides:
+  '@firebase/database-compat': 2.1.7
+  '@firebase/database-types': 1.0.22
+  '@firebase/util': 1.15.3
+
 # Fail install if the active pnpm version does not satisfy engines.pnpm.
 engineStrict: true
 

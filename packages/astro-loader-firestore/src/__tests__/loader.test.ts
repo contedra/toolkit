@@ -54,7 +54,7 @@ vi.mock("@contedra/core", () => ({
   }),
 }));
 
-// Mock node:fs for schema()
+// Mock node:fs for createSchema()
 vi.mock("node:fs", () => ({
   readFileSync: vi.fn(),
 }));
@@ -415,7 +415,7 @@ describe("contedraLoader with asset dataType fields", () => {
     expect(setCall.data.cover).not.toContain("asset://");
   });
 
-  it("schema() forwards asset properties to buildSchema (asset → string handled by core)", async () => {
+  it("createSchema() forwards asset properties to buildSchema (asset → string handled by core)", async () => {
     vi.mocked(resolveModel).mockReturnValue(assetModel);
     vi.mocked(detectBodyField).mockReturnValue("content");
     const fakeSchema = { _kind: "zod-object" };
@@ -424,9 +424,10 @@ describe("contedraLoader with asset dataType fields", () => {
     vi.mocked(fs.readFileSync).mockReturnValue("{}");
 
     const loader = contedraLoader(baseConfig);
-    const schema = loader.schema!();
+    const { schema, types } = await loader.createSchema!();
     expect(buildSchema).toHaveBeenCalledWith(assetModel.properties, "content");
     expect(schema).toBe(fakeSchema);
+    expect(types).toContain('"cover"');
   });
 });
 

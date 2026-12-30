@@ -1,8 +1,8 @@
-import { z, type ZodTypeAny } from "zod";
+import { z } from "zod";
 import type { ModelProperty } from "./types.js";
 
-export function dataTypeToZod(property: ModelProperty): ZodTypeAny {
-  let schema: ZodTypeAny;
+export function dataTypeToZod(property: ModelProperty): z.ZodType {
+  let schema: z.ZodType;
 
   switch (property.dataType) {
     case "string":
@@ -34,8 +34,8 @@ export function dataTypeToZod(property: ModelProperty): ZodTypeAny {
 export function buildSchema(
   properties: ModelProperty[],
   bodyField?: string
-): z.ZodObject<Record<string, ZodTypeAny>> {
-  const shape: Record<string, ZodTypeAny> = {};
+): z.ZodObject<Record<string, z.ZodType>> {
+  const shape: Record<string, z.ZodType> = {};
 
   for (const prop of properties) {
     if (prop.propertyName === bodyField) continue;
