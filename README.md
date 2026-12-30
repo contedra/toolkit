@@ -192,7 +192,7 @@ A property with `"fieldType": { "element": "markdown" }` is automatically detect
 
 ## Demo
 
-A demo Astro project is included in the [`demo/`](./demo) directory. It uses the Firestore emulator with sample blog posts and tags. See [demo/README.md](./demo/README.md) for setup instructions.
+A demo Astro project is included in the [`demo/`](./demo) directory. It uses the Firestore emulator with sample blog posts and tags. Run `pnpm build`, then `pnpm --filter @contedra/astro-loader-firestore-demo test:ci` to build it against the emulator.
 
 ## Development
 
