@@ -1,0 +1,31 @@
+# Fails when .github/workflows/actions.lock disagrees with the workflows, or
+# when a locked pin can no longer be verified upstream.
+# Based on https://github.com/github/gh-actions-lock/blob/v0.4.0/.github/workflows/verify-lockfile.yml
+#
+# This workflow is part of actions.lock too. After adding or changing a `uses:`,
+# run `gh actions-lock` locally and commit the updated lockfile with it.
+# The gh-actions-lock version is pinned because it is pre-1.0; update it by hand,
+# choosing a version that has been public for at least 7 days.
+
+name: Verify Actions Lockfile
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4.4.0
+        with:
+          persist-credentials: false
+      - run: gh extension install github/gh-actions-lock --pin v0.4.0
+      - run: gh actions-lock --verify
