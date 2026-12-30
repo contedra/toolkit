@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+  # Covers the pnpm workspace (root, packages/*, demo).
+  # The cooldown is one day longer than pnpm's minimumReleaseAge (7 days), so
+  # that a proposed version is always old enough for pnpm to install it.
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 8
+      semver-major-days: 15
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
