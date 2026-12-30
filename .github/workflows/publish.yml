@@ -17,7 +17,8 @@ jobs:
       - uses: actions/setup-node@v4.4.0
         with:
           node-version-file: '.node-version'
-          cache: 'pnpm'
+          # No dependency cache here: a poisoned cache entry could end up in the
+          # published packages.
           registry-url: 'https://registry.npmjs.org'
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
