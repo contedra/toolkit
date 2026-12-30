@@ -13,6 +13,6 @@
     "pnpm": ">=11.0.0"
   },
   "devDependencies": {
-    "firebase-tools": "^13.35.1"
+    "firebase-tools": "^15.40.0"
   }
 }

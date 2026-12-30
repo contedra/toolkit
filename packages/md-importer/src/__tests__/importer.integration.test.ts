@@ -11,15 +11,23 @@ const PROJECT_ID = "demo-md-importer";
 const STORAGE_BUCKET = `${PROJECT_ID}.firebasestorage.app`;
 
 /**
- * Integration tests require the Firestore emulator.
- * Set FIRESTORE_EMULATOR_HOST=localhost:8080 before running.
+ * Integration tests require the Firestore and Storage emulators.
+ * Run them through `firebase emulators:exec --only firestore,storage`, which
+ * sets FIRESTORE_EMULATOR_HOST and FIREBASE_STORAGE_EMULATOR_HOST.
  */
 describe("mdImporter integration", () => {
   let tmpDir: string;
 
   beforeAll(async () => {
-    if (!process.env["FIRESTORE_EMULATOR_HOST"]) {
-      process.env["FIRESTORE_EMULATOR_HOST"] = "localhost:8080";
+    // Without these, the Admin SDK would send requests to the real services.
+    const missing = [
+      "FIRESTORE_EMULATOR_HOST",
+      "FIREBASE_STORAGE_EMULATOR_HOST",
+    ].filter((name) => !process.env[name]);
+    if (missing.length > 0) {
+      throw new Error(
+        `Refusing to run integration tests without emulators: set ${missing.join(" and ")}.`
+      );
     }
 
     // Create a temp directory with md files and images
