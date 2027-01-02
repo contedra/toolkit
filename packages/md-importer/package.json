@@ -41,7 +41,7 @@
   },
   "dependencies": {
     "@contedra/core": "workspace:*",
-    "commander": "^13.0.0",
+    "commander": "^15.1.0",
     "firebase-admin": "^14.0.0",
     "gray-matter": "^4.0.3",
     "slugify": "^1.6.6"
