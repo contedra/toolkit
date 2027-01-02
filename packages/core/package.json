@@ -45,13 +45,13 @@
   },
   "dependencies": {
     "firebase-admin": "^14.0.0",
-    "valibot": "^1.0.0",
+    "valibot": "^1.6.0",
     "zod": "^4.0.0"
   },
   "devDependencies": {
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
-    "oxlint": "^1.57.0",
+    "oxlint": "^1.99.0",
     "typescript": "^5.7.0",
     "vitest": "^3.0.0"
   },
