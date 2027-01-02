@@ -44,11 +44,11 @@
     "commander": "^13.0.0",
     "firebase-admin": "^14.0.0",
     "gray-matter": "^4.0.3",
-    "slugify": "^1.6.6"
+    "slugify": "^1.6.9"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
-    "oxlint": "^1.57.0",
+    "oxlint": "^1.99.0",
     "typescript": "^5.7.0",
     "vitest": "^3.0.0"
   },
