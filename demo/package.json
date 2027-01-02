@@ -18,7 +18,7 @@
     "firebase-admin": "^14.0.0"
   },
   "devDependencies": {
-    "firebase-tools": "^15.40.0",
+    "firebase-tools": "^16.0.1",
     "tsx": "^4.0.0",
     "typescript": "^5.7.0",
     "vitest": "^3.0.0"
